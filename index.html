@@ -1593,52 +1593,6 @@
   }
   .ta-info:active{ transform: scale(.98); }
 
-.black-friday-banner{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 24px;
-  padding: 16px 12px;
-  background: linear-gradient(110deg, #111, #252525);
-  color: #fff;
-  text-align: center;
-}
-
-.black-friday-banner__title{
-  margin: 0;
-  color: var(--black-friday-accent);
-  font-size: clamp(1.375rem, 4vw, 2rem);
-  font-weight: 900;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.black-friday-banner__offer{
-  margin: 0;
-  font-size: 1rem;
-}
-
-.black-friday-countdown{
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px 10px;
-  font-size: .875rem;
-}
-
-.black-friday-countdown time{
-  padding: 4px 10px;
-  border-radius: 4px;
-  background: var(--black-friday-accent);
-  color: #171717;
-  font-size: 1rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
 .black-friday-price-label{
   margin: 0 0 6px;
   color: #171717;
@@ -1716,14 +1670,6 @@
 
   <!-- ETAPA 2: CORPO ACIMA DA DOBRA -->
   <div class="wrap">
-    <aside class="black-friday-banner" aria-label="Limited-time offer">
-      <p class="black-friday-banner__title">Summer Deal</p>
-      <p class="black-friday-banner__offer"><strong>Russell Hobbs 4-Piece Kitchen Combo for R549</strong></p>
-      <p class="black-friday-countdown" id="blackFridayCountdown">
-        <span>Ends at midnight (SAST)</span>
-        <time id="blackFridayRemaining" role="timer" aria-live="off">--:--:--</time>
-      </p>
-    </aside>
     <section class="hero" aria-label="Product hero">
       <div class="hero__imgbox">
         <img id="productImage" class="hero__img" src="rh-set.jpg" alt="Russell Hobbs air fryer, microwave, glass kettle and gray blender" />
@@ -2062,38 +2008,6 @@
 
   <script>
 
-const remainingTime = document.getElementById("blackFridayRemaining");
-const SAST_OFFSET_MS = 2 * 60 * 60 * 1000;
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-function getNextSastMidnight(now = Date.now()) {
-  // SAST is UTC+2 all year round, with no daylight-saving changes.
-  return (Math.floor((now + SAST_OFFSET_MS) / DAY_MS) + 1) * DAY_MS - SAST_OFFSET_MS;
-}
-
-let blackFridayDeadline = getNextSastMidnight();
-
-function updateBlackFridayCountdown() {
-  const now = Date.now();
-
-  // Recomeça automaticamente sempre que chega à meia-noite SAST.
-  if (now >= blackFridayDeadline) {
-    blackFridayDeadline = getNextSastMidnight(now);
-  }
-
-  const secondsLeft = Math.max(0, Math.ceil((blackFridayDeadline - now) / 1000));
-  const hours = Math.floor(secondsLeft / 3600);
-  const minutes = Math.floor((secondsLeft % 3600) / 60);
-  const seconds = secondsLeft % 60;
-  remainingTime.textContent = [hours, minutes, seconds]
-    .map(part => String(part).padStart(2, "0"))
-    .join(":");
-  remainingTime.dateTime = `PT${hours}H${minutes}M${seconds}S`;
-
-  setTimeout(updateBlackFridayCountdown, 1000 - (Date.now() % 1000));
-}
-
-updateBlackFridayCountdown();
 
     // ===== Carousel (dots + swipe) =====
 const images = [
